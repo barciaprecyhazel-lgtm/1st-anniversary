@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Celebration of Us ♡</title>
+<link rel="stylesheet" href="./style2.css">
+
+</head>
+
+<body>
+
+<div class="container">
+<div class="invitation">
+
+    <div class="label">A SPECIAL INVITATION</div>
+    <div class="flower">✿</div>
+
+    <h1>A Celebration<br>of Us</h1>
+
+    <p class="subtitle">
+        One year down and a lifetime to go.
+    </p>
+
+    <div class="line"></div>
+
+    <div class="label">YOU ARE INVITED TO</div>
+
+    <div class="event-name">Our 1st Year Anniversary Celebration</div>
+    <div class="event-date">December 08, 2026</div>
+
+    <div class="line"></div>
+
+    <div class="label">THE CELEBRATION DETAILS</div>
+
+    <div class="details">
+        <div class="detail-item">
+            <span>DATE</span>
+            <span>Tuesday, December 08, 2026</span>
+        </div>
+        <div class="detail-item">
+            <span>TIME</span>
+            <span>10:00 AM - 6:00 PM</span>
+        </div>
+        <div class="detail-item">
+            <span>VENUE</span>
+            <span>Legazpi City, Albay</span>
+        </div>
+        <div class="detail-item">
+            <span>DRESS CODE</span>
+            <span>Wear anything you feel the most pretty and comfortable! ♡</span>
+        </div>
+    </div>
+
+    <div class="line"></div>
+
+    <div class="label">WILL YOU JOIN ME?</div>
+
+    <p class="subtitle">Choose wisely, Boobie! hihi ♡</p>
+
+    <div class="rsvp-actions" id="rsvpActions">
+
+        <button class="rsvp-btn yes-btn" onclick="rsvp()">
+            YES, OF COURSE! ♡
+        </button>
+
+        <button class="rsvp-btn maybe-btn"
+                id="maybeBtn"
+                onpointerenter="runAway()"
+                ontouchstart="runAway()"
+                onclick="runAway()">
+            Hmm, let me think...
+        </button>
+
+    </div>
+
+    <div class="rsvp-result" id="rsvpResult">
+        💗<br>
+        I KNEW IT!<br>
+        It's a date, baby!<br>
+        I can't wait to celebrate hehe.<br>
+        <span style="font-size:14px">I love you! ♡</span>
+    </div>
+
+    <div class="line"></div>
+
+    <div class="label">AND ONE MORE THING...</div>
+
+    <p class="subtitle">
+        I have something else waiting for you 😉
+    </p>
+
+    <a href="page3.html" class="button">
+        Open here → 
+    </a>
+
+</div>
+
+<div class="footer">Made with love, just for you. ♡</div>
+
+<button class="back" onclick="location.href='index.html'">
+    ← Back to the beginning
+</button>
+
+</div>
+
+<script>
+function runAway() {
+    const btn = document.getElementById("maybeBtn");
+    const area = document.getElementById("rsvpActions");
+
+    const maxX = area.clientWidth - btn.offsetWidth;
+    const maxY = area.clientHeight - btn.offsetHeight;
+
+    const x = Math.random() * Math.max(0, maxX);
+    const y = Math.random() * Math.max(0, maxY);
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+function rsvp() {
+    document.getElementById("rsvpActions").style.display = "none";
+
+    const result = document.getElementById("rsvpResult");
+    result.style.display = "block";
+
+    const symbols = ["♡", "♥", "💗", "✨", "🌸"];
+
+    for (let i = 0; i < 35; i++) {
+        const item = document.createElement("div");
+
+        item.className = "confetti";
+        item.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        item.style.left = Math.random() * 100 + "vw";
+        item.style.animationDelay = Math.random() + "s";
+
+        document.body.appendChild(item);
+
+        setTimeout(() => item.remove(), 3500);
+    }
+
+    result.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+</script>
+
+</body>
+</html>

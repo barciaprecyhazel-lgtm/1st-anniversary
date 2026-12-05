@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello, Girlfriend! ♡</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<!-- Floating decorations -->
+<div class="heart" style="top:10%;left:12%;font-size:25px;">♡</div>
+<div class="heart" style="top:25%;right:10%;font-size:18px;">♥</div>
+<div class="heart" style="bottom:15%;left:15%;font-size:20px;">♡</div>
+<div class="heart" style="bottom:25%;right:12%;font-size:28px;">♥</div>
+
+<div class="container" id="lockscreen">
+
+    <div class="top-text">♡♡♡</div>
+
+    <div class="clock" id="clock">00:00</div>
+    <div class="date" id="date"></div>
+
+    <div class="greeting">Hi, Love! ♡</div>
+    <div class="subtitle">I have something waiting for you...</div>
+
+    <div class="pin-dots" id="pinDots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+    <div class="keypad">
+        <button class="key" onclick="press(1)">1</button>
+        <button class="key" onclick="press(2)">2</button>
+        <button class="key" onclick="press(3)">3</button>
+
+        <button class="key" onclick="press(4)">4</button>
+        <button class="key" onclick="press(5)">5</button>
+        <button class="key" onclick="press(6)">6</button>
+
+        <button class="key" onclick="press(7)">7</button>
+        <button class="key" onclick="press(8)">8</button>
+        <button class="key" onclick="press(9)">9</button>
+
+        <button class="key special" onclick="clearPin()">CLEAR</button>
+        <button class="key" onclick="press(0)">0</button>
+        <button class="key special" onclick="backspace()">⌫</button>
+    </div>
+
+    <div class="message" id="message">Enter our anniversary date ♡</div>
+
+    <!-- Unlock message -->
+    <div id="success">
+        <div class="unlock-heart">💗</div>
+        <h1>Yay! It's my baby!</h1>
+        <p>
+            You found your way in hehe.<br>
+            I made this little surprise for you! ♡
+        </p>
+        <button class="continue" onclick="nextPage()">
+            Open here →
+        </button>
+    </div>
+
+</div>
+
+<script>
+let pin = "";
+const correctPin = "120825";
+
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString("en-US", {
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true
+        });
+
+    document.getElementById("date").textContent =
+        now.toLocaleDateString("en-US", {
+            weekday: "long",
+            month: "long",
+            day: "numeric"
+        });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+function press(number) {
+    if (pin.length >= 6) return;
+
+    pin += number;
+    updateDots();
+
+    if (pin.length === 6) {
+        setTimeout(checkPin, 250);
+    }
+}
+
+function updateDots() {
+    const dots = document.querySelectorAll(".dot");
+
+    dots.forEach((dot, index) => {
+        dot.classList.toggle("filled", index < pin.length);
+    });
+}
+
+function checkPin() {
+    if (pin === correctPin) {
+        document.getElementById("message").textContent = "";
+        document.getElementById("success").style.display = "flex";
+    } else {
+        document.getElementById("message").textContent =
+            "Oops! Try again, Love. ♡";
+
+        const screen = document.getElementById("lockscreen");
+        screen.classList.add("shake");
+
+        setTimeout(() => {
+            screen.classList.remove("shake");
+            pin = "";
+            updateDots();
+        }, 450);
+    }
+}
+
+function clearPin() {
+    pin = "";
+    updateDots();
+    document.getElementById("message").textContent =
+        "Enter our anniversary date ♡";
+}
+
+function backspace() {
+    pin = pin.slice(0, -1);
+    updateDots();
+}
+
+function nextPage() {
+    // We'll connect this to page 2 later!
+    window.location.href = "page2.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Varela+Round&display=swap");
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f9e9ed;
+    font-family: 'DM Sans', sans-serif;
+    overflow: hidden;
+    color: #754c59;
+    text-shadow:#cd88a2 0px 0px 1px;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    color: #e9b9c8;
+    opacity: 0.5;
+    animation: float 7s infinite ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-25px) rotate(15deg); }
+}
+
+/* Main lock screen */
+.container {
+    width: 350px;
+    min-height: 620px;
+    padding: 40px 30px;
+    border-radius: 35px;
+    background: linear-gradient(160deg, #fff8fa, #fbe9ef);
+    box-shadow: 0 15px 45px rgba(130, 77, 96, 0.15);
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.top-text {
+    font-size: 24px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #b98b9a;
+    margin-top: 10px;
+}
+
+.clock {
+    Font-family: "Varela Round", "Quicksand", ui-rounded, sans-serif;
+    font-size: 58px;
+    font-weight: 700;
+    margin-top: 35px;
+    color: #754c59;
+    letter-spacing: -2px;
+    
+}
+
+.date {
+    font-size: 14px;
+    color: #a77c8b;
+    margin-top: 2px;
+}
+
+.greeting {
+    font-family: 'Varela Round', serif;
+    font-size: 28px;
+    margin-top: 38px;
+    color: #8c5368;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #b18b98;
+    margin-top: 8px;
+    Font-family: "Varela Round", "Quicksand", ui-rounded, sans-serif;
+}
+
+/* PIN indicators */
+.pin-dots {
+    display: flex;
+    gap: 17px;
+    margin-top: 27px;
+    margin-bottom: 25px;
+    
+}
+
+.dot {
+    height: 11px;
+    width: 11px;
+    border-radius: 50%;
+    border: 1.5px solid #cb9aaa;
+    transition: 0.2s;
+}
+
+.dot.filled {
+    background: #bc8296;
+    border-color: #bc8296;
+}
+
+/* Number pad */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 65px);
+    gap: 12px 17px;
+    justify-content: center;
+}
+
+.key {
+    width: 65px;
+    height: 55px;
+    border: none;
+    border-radius: 18px;
+    background: #fff;
+    color: #805565;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 3px 8px rgba(130, 77, 96, 0.06);
+}
+
+.key:hover {
+    background: #f5dce5;
+    transform: scale(1.06);
+}
+
+.key:active {
+    transform: scale(0.94);
+}
+
+.key.special {
+    font-size: 14px;
+    background: transparent;
+    box-shadow: none;
+}
+
+.message {
+    min-height: 20px;
+    margin-top: 17px;
+    font-size: 12px;
+    color: #b77b91;
+    Font-family: "Varela Round", "Quicksand", ui-rounded, sans-serif;
+}
+
+/* Unlock screen */
+#success {
+    display: none;
+    position: absolute;
+    inset: 0;
+    border-radius: 35px;
+    background: linear-gradient(160deg, #fff8fa, #f7dce6);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 30px;
+    animation: appear 0.8s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.unlock-heart {
+    font-size: 65px;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+#success h1 {
+    font-family: 'Varela Round', serif;
+    font-size: 36px;
+    font-weight: 500;
+    margin-top: 20px;
+    color: #985d74;
+}
+
+#success p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 15px;
+    color: #9d7181;
+}
+
+.continue {
+    margin-top: 35px;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #c98fa4;
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.continue:hover {
+    background: #a96f87;
+    transform: translateY(-3px);
+}
+
+.shake {
+    animation: shake 0.35s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-7px); }
+    50% { transform: translateX(7px); }
+    75% { transform: translateX(-5px); }
+}
