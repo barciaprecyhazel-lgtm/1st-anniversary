@@ -237,6 +237,7 @@ h1 {
     font: 15px/2 'Playfair Display', serif;
     color: #856875;
     white-space: pre-line;
+    text-align: left;
 }
 
 .signature {
